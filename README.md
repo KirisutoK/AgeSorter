@@ -53,22 +53,77 @@ AgeSorter/
 
 ## How to Run
 
-### Requirements
-- **JDK 8 or newer** (`java -version` to check)
+### Step 1: Install Java
+You need the **Java Development Kit (JDK) 8 or newer**.
 
-### Option 1: IDE (IntelliJ IDEA / VS Code)
-1. Clone the repository and open the folder in your IDE.
-2. Run `Main.java`.
+1. If you don't have it, download a free JDK from [Adoptium](https://adoptium.net/) and install it. Use the default options; on Windows, make sure **"Set JAVA_HOME"** and **"Add to PATH"** are checked.
+2. Check that it worked by opening a terminal and running:
+   ```bash
+   java -version
+   javac -version
+   ```
+   Both should print a version number. If you see "not recognized" or "command not found," see [Troubleshooting](#troubleshooting).
 
-### Option 2: Command Line / PowerShell
-From the project folder:
+### Step 2: Download the project
+Choose one:
 
+- **With Git:**
+  ```bash
+  git clone https://github.com/KirisutoK/AgeSorter.git
+  cd AgeSorter
+  ```
+- **Without Git:** on this page, click the green **Code** button → **Download ZIP**, then unzip it.
+
+### Step 3: Run it
+
+#### Option A: IntelliJ IDEA
+1. Open IntelliJ → **File → Open** → select the **AgeSorter** folder → **OK**.
+2. If IntelliJ asks for a JDK (a yellow bar at the top), click **Setup SDK** and choose the JDK you installed.
+3. In the Project panel on the left, right-click **Main.java** → **Run 'Main.main()'**.
+4. The program starts in the **Run** window at the bottom. Click inside it to type your choices.
+
+#### Option B: VS Code
+1. Install the **Extension Pack for Java** from the Extensions tab.
+2. **File → Open Folder** → select the **AgeSorter** folder.
+3. Open **Main.java** and click **Run** above the `main` method.
+4. Type your choices in the **Terminal** panel at the bottom.
+
+#### Option C: Command Line (CMD / PowerShell / Terminal)
+
+**1. Open the command line**
+- **Windows:** press the **Windows key**, type `cmd`, and press **Enter**.
+- **macOS:** press **Cmd + Space**, type `Terminal`, and press **Enter**.
+
+**2. Copy the path of the AgeSorter folder**
+- **Windows:** in File Explorer, right-click the **AgeSorter** folder → **Copy as path**.
+- **macOS:** in Finder, right-click the **AgeSorter** folder, hold **Option**, and click **Copy "AgeSorter" as Pathname**.
+
+**3. Go to the folder** with `cd`, then paste the path (keep the quotes in case the path has spaces):
+```bash
+cd "C:\Users\YourName\Downloads\AgeSorter"
+```
+> **Windows:** if the folder is on a different drive (like `D:`), use `cd /d "D:\path\to\AgeSorter"`.
+
+**4. Compile** the code (turns the `.java` files into runnable `.class` files):
 ```bash
 javac -encoding UTF-8 Main.java AgeSorter.java Exceptions/ChoiceOutOfBoundsException.java
+```
+If it worked, nothing is printed and new `.class` files appear in the folder.
+
+**5. Run** the program:
+```bash
 java Main
 ```
+You should see the **AGE SORTER** title and the menu. Type a number and press **Enter**. To quit, press **Ctrl + C**.
 
-**Windows tip:** if the menu borders show up as `?` or strange symbols, run `chcp 65001` first to switch the terminal to UTF-8.
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `'java' / 'javac' is not recognized` or `command not found` | Java isn't installed or isn't on your PATH. Reinstall the JDK with "Add to PATH" checked, then **close and reopen** the terminal. |
+| `error: package Exceptions does not exist` | Make sure you're in the AgeSorter folder and include `Exceptions/ChoiceOutOfBoundsException.java` in the `javac` command. |
+| `Could not find or load main class Main` | Run `java Main` from the same folder where you ran `javac`, and type `Main` exactly (capital M, no `.java`). |
+| Menu borders show as `?` or strange symbols | Windows terminal encoding issue. Run `chcp 65001`, then `java Main` again. |
 
 ---
 
